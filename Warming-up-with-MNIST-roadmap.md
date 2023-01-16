@@ -63,7 +63,7 @@ I first started to create the same model from the Yolo paper.
 ![alt text](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/img_utils/yolo_architecture.png)
 
 
-Of course, to achieve my purpuse on MNIST, I do not need a such complex model. So, I created a [Darknet-like](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/Darknet_like.py) one, by keeping the same global topology :
+Of course, to achieve my purpuse on MNIST, I do not need a such complex model. So, I created a [Darknet-like](https://github.com/E-delweiss/Food_Recognition/blob/main/WarmingUp_with_MNIST/smallnet.py) one, by keeping the same global topology :
 - Using CNN Blocks which contains a convolutional layer, a batch normalization layer and a LeakyReLU activation
 - CNN Blocks are followed by a MaxPool layer except the last ones before fully connected layers
 - LeakyReLU activation between the two fully connected layers
@@ -150,7 +150,7 @@ def forward(self, pred_box:torch.Tensor, true_box:torch.Tensor, pred_class:torch
 ```
 
 # Training
-The [training module](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/train.py) executes a classic training loop with an inner [validation loop](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/validation.py) which computes accuracies and MSEs each 100 batch. It prints a [log](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/results/logging_10epochs_relativeCoords_29092022_19h41.log) and then save the model and the losses.
+The [training module](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/train.py) executes a classic training loop with an inner [validation loop](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/validation.py) which computes accuracies and MSEs each 100 batch. It prints a [log](https://github.com/E-delweiss/Food_Recognition/tree/main/WarmingUp_with_MNIST/results/logging_smallnet.log) and then save the model and the losses.
 
 * `Adam` optimizer is used
 * It has been train with `lr = 1e-3` for the first 7 epochs then `lr = 1e-4` for the last 3 
@@ -178,9 +178,9 @@ So, to draw bounding boxes I needed to :
 
 
 ### Relative to absolute
-In my pipeline I define [two modules](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/IoU.py) to turns relative infos into absolute coordinates. The first one handle the predicted bounding boxes and the second the groundtruth bounding boxes.
+In my pipeline I define [two modules](https://github.com/ThOpaque/Food_Recognition/tree/main/WarmingUp_with_MNIST/IoU.py) to turns relative infos into absolute coordinates. The first one handle the predicted bounding boxes and the second the groundtruth bounding boxes.
 
-Since the position of the object is not known during prediction, the `relative2absolute_pred` module needs the current cell `(i,j)` position. It is called in the [`NMS` module](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/NMS.py) which produce the `6*6=36` bounding boxes.
+Since the position of the object is not known during prediction, the `relative2absolute_pred` module needs the current cell `(i,j)` position. It is called in the [`NMS` module](https://github.com/ThOpaque/Food_Recognition/tree/main/WarmingUp_with_MNIST/NMS.py) which produce the `6*6=36` bounding boxes.
 
 For groundtruth coordinates, it is easier. I just need to retrieve the non-zero positions (since only the cell containing an object has informations in the `(N,S,S,5)` tensor) and use them to turn relatives infos into absolute coordinates.
 
@@ -198,9 +198,9 @@ Note also that this confidence number is function of the class prediction probab
 Again, since it's a one object detection, one just need to get the predicted box with the maximum confidence number. 
 
 ### Drawing bounding boxes
-Here, I'll explain my drawing pipeline. It starts from the [`draw_boxes` module](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/draw_boxes.py).
+Here, I'll explain my drawing pipeline. It starts from the [`draw_boxes` module](https://github.com/ThOpaque/Food_Recognition/tree/main/WarmingUp_with_MNIST/draw_boxes.py).
 
-This module select `n` random validation images and plot them with groundtruth and predicted bounding boxes. It indicates for each plot the class prediction and the IoU. It calls the [draw_boxes_utils module](https://github.com/ThOpaque/Food_Recognition/blob/main/WarmingUp_with_MNIST/draw_boxes_utils.py) to :
+This module select `n` random validation images and plot them with groundtruth and predicted bounding boxes. It indicates for each plot the class prediction and the IoU. It calls the [draw_boxes_utils module](https://github.com/ThOpaque/Food_Recognition/tree/main/WarmingUp_with_MNIST/draw_boxes_utils.py) to :
 * Create a new `PIL` image and paste the validation image on it
 * Draw the groundtruth and predicted bounding boxes with corresponding coordinates and colors
 
